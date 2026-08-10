@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Field Converter — Unit Conversion Tool</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="index.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="masthead">
+        <h1>Field Converter</h1>
+        <p>
+          Convert length, weight, temperature, and volume in real time. Every
+          reading is logged below.
+        </p>
+      </div>
+
+      <div class="sheet">
+        <span class="crop tl"></span><span class="crop tr"></span
+        ><span class="crop bl"></span><span class="crop br"></span>
+
+        <div
+          class="tabs"
+          id="tabs"
+          role="tablist"
+          aria-label="Unit category"
+        ></div>
+
+        <div class="converter">
+          <div class="convert-row">
+            <div class="field" id="fromField">
+              <label for="fromValue">From</label>
+              <input
+                type="text"
+                inputmode="decimal"
+                id="fromValue"
+                autocomplete="off"
+                placeholder="0"
+              />
+              <select id="fromUnit"></select>
+            </div>
+
+            <button
+              class="swap-btn"
+              id="swapBtn"
+              aria-label="Swap units and values"
+              title="Swap units"
+            >
+              ⇄
+            </button>
+
+            <div class="field output" id="toField">
+              <label for="toValue">To</label>
+              <input
+                type="text"
+                inputmode="decimal"
+                id="toValue"
+                autocomplete="off"
+                placeholder="0"
+              />
+              <select id="toUnit"></select>
+            </div>
+          </div>
+          <div class="error-msg" id="errorMsg" role="alert"></div>
+        </div>
+
+        <div class="title-block">
+          <div class="tb-cell">
+            <span class="tb-label">Sheet</span>
+            <span class="tb-value" id="tbSheet">—</span>
+          </div>
+          <div class="tb-cell">
+            <span class="tb-label">Scale</span>
+            <span class="tb-value" id="tbScale">—</span>
+          </div>
+          <div class="tb-cell">
+            <span class="tb-label">Rev</span>
+            <span class="tb-value" id="tbRev">000</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="log-section">
+        <div class="log-head">
+          <h2>Measurement Log</h2>
+          <button class="clear-btn" id="clearLog">Clear log</button>
+        </div>
+        <div class="log-list" id="logList"></div>
+      </div>
+
+      <footer>
+        <p>Unit Calculator</p>
+      </footer>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
